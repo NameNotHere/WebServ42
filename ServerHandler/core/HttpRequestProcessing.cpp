@@ -25,7 +25,7 @@ namespace
     void rejectBareLfRequest(int fd, std::map<int, std::string>& reqs, std::map<int, ServerConfig>& clientConfigs)
     {
         const std::string& request = reqs[fd];
-        for (std::string::size_type i = 0; i < request.size(); ++i)
+        for (size_t i = 0; i < request.size(); ++i)
         {
             if (request[i] == '\n'
                 && (i == 0 || request[i - 1] != '\r'))

@@ -33,6 +33,11 @@ siege -b -c 10 -r 20 http://127.0.0.1:2020/
 siege -b -c 10 -t 1M http://127.0.0.1:2020/
 This is a 1 minute test
 
+Basic curl tests:
+curl -i http://localhost:8080/
+curl -i --data-binary 'wazzzzzzzaaaaa' http://localhost:8080/upload/wazza.txt
+curl -i http://localhost:8080/upload/wazza.txt
+curl -i -X DELETE http://localhost:8080/upload/wazza.txt
 
 ## Resources
 

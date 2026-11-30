@@ -31,7 +31,6 @@ const LocationConfig* findMatchingLocation(const ServerConfig& config, const std
             }
             continue;
         }
-
         if (path.compare(0, prefix.size(), prefix) != 0)
             continue;
 
@@ -44,7 +43,6 @@ const LocationConfig* findMatchingLocation(const ServerConfig& config, const std
         if (bestPrefix == NULL || prefix.size() > bestPrefix->path.size())
             bestPrefix = &location;
     }
-
     if (bestExtension != NULL
         && isMethodAllowed(config, bestExtension, method))
         return bestExtension;

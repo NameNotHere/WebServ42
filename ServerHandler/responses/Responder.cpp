@@ -200,13 +200,13 @@ bool buildResponse(HttpParser& http, int clientFd,
     std::string version = http.getVersion();
     setKeepAlive(http, keepAlive);
 
-    const LocationConfig* location =
-        findMatchingLocation(config, http.getTarget(), toUpper(http.getMethod()));
+    const LocationConfig* location = findMatchingLocation(config, http.getTarget(), toUpper(http.getMethod()));
+
     if (location != NULL && location->redirectCode != 0)
         return sendRedirectResponse(http, clientFd, keepAlive, *location);
 
-    bool configuredCgi =
-        isConfiguredCgiRoute(location, http.getTarget());
+    bool configuredCgi = isConfiguredCgiRoute(location, http.getTarget());
+
     if (configuredCgi || cgi.isCGI(http.getTarget()))
         return startCgiResponse(http, clientFd, keepAlive, config, cgi,
                                 cgiJobs, location, configuredCgi, version);
