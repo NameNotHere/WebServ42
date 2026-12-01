@@ -534,7 +534,7 @@ printf 'encoded filename body\n' > "$WWW_DIR/$ID-space name.txt"
 request GET "/$ID-space%20name.txt" $'Connection: close\r\n'
 run_test 'GET percent-encoded space in filename' 200 "$REQUEST" 'A valid percent-encoded space should resolve to the existing file.' 'encoded filename body'
 request GET '/' $'Connection: close\r\n' ''
-run_test 'GET root directory resolves its index page' 200 "$REQUEST" 'The configured document root index should be returned for /.' '<title>Webserv</title>'
+run_test 'GET root directory resolves its index page' 200 "$REQUEST" 'The configured document root index should be returned for /.' '<title>Welcome to Webserv</title>'
 request GET '/.webserv-suite-no-such-dir/' $'Connection: close\r\n' ''
 run_test 'GET missing directory' 404 "$REQUEST" 'A directory that does not exist under the document root should return 404.'
 request GET '/index.html' $'Connection: close\r\n' ''
@@ -544,7 +544,7 @@ run_test 'Redirect works on the first configured port' 301 "$REQUEST" 'The 2020 
 SAVED_PORT="$PORT"
 PORT=8080
 request GET '/index.html' $'Connection: close\r\n' ''
-run_test 'Second configured port serves the same site' 200 "$REQUEST" 'The second listen port in epic.conf should serve its configured document root.' '<title>Webserv</title>'
+run_test 'Second configured port serves the same site' 200 "$REQUEST" 'The second listen port in epic.conf should serve its configured document root.' '<title>Welcome to Webserv</title>'
 request GET '/redirect' $'Connection: close\r\n' ''
 run_test 'Redirect works on the second configured port' 301 "$REQUEST" 'The 8080 server block configures /redirect.' '' 'Location: /'
 PORT="$SAVED_PORT"
