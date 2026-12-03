@@ -31,8 +31,8 @@ namespace
                        std::string& body, int& errorStatus)
     {
         errorStatus = 500;
-        std::map<std::string, CachedStaticFile>::iterator cached =
-            smallFileCache.find(path);
+        std::map<std::string, CachedStaticFile>::iterator cached = smallFileCache.find(path);
+
         if (cached == smallFileCache.end() || cached->second.size != info.st_size
             || cached->second.modified != info.st_mtime)
         {
@@ -47,16 +47,17 @@ namespace
             entry.size = info.st_size;
             entry.modified = info.st_mtime;
             entry.body.resize(static_cast<size_t>(info.st_size));
-            size_t offset = 0;
-            while (offset < entry.body.size())
+
+            size_t readPos = 0;
+            while (readPos < entry.body.size())
             {
-                ssize_t count = read(fd, &entry.body[offset], entry.body.size() - offset);
+                ssize_t count = read(fd, &entry.body[readPos], entry.body.size() - readPos);
                 if (count <= 0)
                 {
                     close(fd);
                     return false;
                 }
-                offset += static_cast<size_t>(count);
+                readPos += static_cast<size_t>(count);
             }
             close(fd);
 
@@ -71,24 +72,22 @@ namespace
         return true;
     }
 
-    const LocationConfig* selectGetLocation(
-        const ServerConfig& config, const std::string& decodedTarget,
-        bool& redirectToSlash)
+    const LocationConfig* selectGetLocation(const ServerConfig& config, const std::string& decodedTarget,
+                                            bool& redirectToSlash)
     {
-        const LocationConfig* location =
-            findMatchingLocation(config, decodedTarget, "GET");
+        const LocationConfig* location = findMatchingLocation(config, decodedTarget, "GET");
         redirectToSlash = false;
 
         if (!decodedTarget.empty()
             && decodedTarget[decodedTarget.size() - 1] != '/')
         {
             const std::string slashTarget = decodedTarget + "/";
-            const LocationConfig* slashLocation =
-                findMatchingLocation(config, slashTarget, "GET");
+            const LocationConfig* slashLocation = findMatchingLocation(config, slashTarget, "GET");
+
             if (slashLocation != NULL
                 && slashLocation->path == slashTarget
-                && (location == NULL
-                    || slashLocation->path.size() > location->path.size()))
+                && (location == NULL 
+                || slashLocation->path.size() > location->path.size()))
             {
                 redirectToSlash = true;
                 location = slashLocation;
@@ -207,19 +206,21 @@ namespace
             sendErrorResponse(clientFd, version, keepAlive, errorStatus, &config);
             return false;
         }
-        if (S_ISDIR(info.st_mode) && !decodedTarget.empty()
+        if (S_ISDIR(info.st_mode) 
+            && !decodedTarget.empty()
             && decodedTarget[decodedTarget.size() - 1] != '/')
             return sendDirectoryRedirect(clientFd, version, decodedTarget);
+
         if (!S_ISREG(info.st_mode))
         {
             sendErrorResponse(clientFd, version, keepAlive, 404, &config);
             return false;
         }
         if (info.st_size <= SMALL_FILE_LIMIT)
-            return sendSmallFile(clientFd, path, info, version, keepAlive,
-                                 config);
-        return sendLargeFile(clientFd, path, info, version, keepAlive,
-                             config);
+            return sendSmallFile(clientFd, path, info, 
+                                 version, keepAlive, config);
+        return sendLargeFile(clientFd, path, info, 
+                             version, keepAlive, config);
     }
 }
 
@@ -229,6 +230,7 @@ std::string GetEnding(const std::string& path)
     if (dot == std::string::npos)
         return "application/octet-stream";
     std::string ext = toLower(path.substr(dot));
+
     if (ext == ".html" || ext == ".htm") return "text/html";
     if (ext == ".css") return "text/css";
     if (ext == ".js") return "application/javascript";
@@ -236,6 +238,7 @@ std::string GetEnding(const std::string& path)
     if (ext == ".jpg" || ext == ".jpeg") return "image/jpeg";
     if (ext == ".gif") return "image/gif";
     if (ext == ".txt") return "text/plain";
+
     return "application/octet-stream";
 }
 
@@ -287,8 +290,7 @@ bool handleGet(const HttpParser& http, const std::string& version, bool keepAliv
         return sendErrorResponse(clientFd, version, keepAlive, 400, &config);
 
     bool redirectToSlash = false;
-    const LocationConfig* location =
-        selectGetLocation(config, decodedTarget, redirectToSlash);
+    const LocationConfig* location = selectGetLocation(config, decodedTarget, redirectToSlash);
 
     if (!isMethodAllowed(config, location, "GET"))
     {
@@ -305,7 +307,9 @@ bool handleGet(const HttpParser& http, const std::string& version, bool keepAliv
     }
     if (redirectToSlash)
         return sendDirectoryRedirect(clientFd, version, decodedTarget);
+
     std::string path = resolveGetPath(decodedTarget, location, config);
+
     if (!path.empty() && path[path.size() - 1] == '/')
     {
         std::string index = "index.html";

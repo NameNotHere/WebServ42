@@ -17,9 +17,6 @@ namespace
         off_t fileRemaining;
         bool isFile;
 
-        OutputSegment(const std::string& data)
-            : bytes(data), offset(0), fileFd(-1), fileRemaining(0), isFile(false) {}
-
         OutputSegment(std::string&& data)
             : bytes(std::move(data)), offset(0), fileFd(-1), fileRemaining(0), isFile(false) {}
 
@@ -177,8 +174,7 @@ ssize_t sendAll(int fd, const char* buf, size_t len)
 {
     if (len == 0)
         return 0;
-    clientOutputs[fd].segments.push_back(
-        OutputSegment(std::string(buf, len)));
+    clientOutputs[fd].segments.push_back(OutputSegment(std::string(buf, len)));
     return static_cast<ssize_t>(len);
 }
 

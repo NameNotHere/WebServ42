@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10131f">
+    <title>403 — Forbidden | Webserv</title>
+    <style>
+      :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #f5f3ff; background: #10131f; }
+      * { box-sizing: border-box; }
+      body { display: grid; min-height: 100vh; place-items: center; margin: 0; padding: 24px; background: radial-gradient(ellipse at 75% 30%, #714cf633 0, transparent 38rem), radial-gradient(ellipse at 15% 85%, #1bc4b01c 0, transparent 34rem), #10131f; }
+      main { width: min(100%, 680px); padding: clamp(32px, 8vw, 72px); border: 1px solid #ffffff20; border-radius: 28px; background: #191b29dd; box-shadow: 0 30px 90px #0006; }
+      .brand { display: flex; align-items: center; gap: 12px; color: #dedbf2; font-size: 14px; font-weight: 700; }
+      .mark { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid #ffffff30; border-radius: 12px; color: #b7adff; background: #ffffff0b; font-size: 20px; }
+      .code { margin: 48px 0 0; color: #b7adff; font-size: clamp(76px, 17vw, 132px); font-weight: 800; letter-spacing: -.09em; line-height: .9; }
+      h1 { margin: 22px 0 12px; font-size: clamp(28px, 5vw, 40px); letter-spacing: -.04em; }
+      p { max-width: 470px; margin: 0; color: #b9b7c9; font-size: 16px; line-height: 1.7; }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+      a { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; padding: 0 18px; border: 1px solid #ffffff24; border-radius: 999px; color: #f5f3ff; background: #ffffff0a; font-size: 14px; font-weight: 700; text-decoration: none; }
+      a.primary { border-color: #b6aaff; color: #141321; background: #b6aaff; }
+      a:hover, a:focus-visible { outline: 2px solid #61d6c9; outline-offset: 3px; }
+      .hint { margin-top: 36px; color: #77778b; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="brand"><span class="mark" aria-hidden="true">W</span> Webserv project</div>
+      <p class="code" aria-hidden="true">403</p>
+      <h1>This area is off limits.</h1>
+      <p>The server understood your request, but access to this resource is not allowed.</p>
+      <div class="actions"><a class="primary" href="/">Back to home <span aria-hidden="true">&nbsp;→</span></a><a href="/about.html">Meet the team</a></div>
+      <p class="hint">HTTP 403 · Forbidden</p>
+    </main>
+  </body>
+</html>

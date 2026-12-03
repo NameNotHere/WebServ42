@@ -5,8 +5,6 @@ I know the subect_pdf.txt say c++98 only but we are allowed to use any c++ so st
 This project is my 42 Webserv C++ HTTP server.
 
 Project environment:
-- When running ./tester use temp.conf
-- Everything else use epic.conf unless told otherwise.
 - C++ compatibility is required.
 - The server runs in Ubuntu under WSL, with VS Code as my editor.
 - The server uses poll() and supports HTTP request parsing, GET, POST, DELETE and CGI.

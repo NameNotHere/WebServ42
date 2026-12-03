@@ -40,7 +40,7 @@ bool sendErrorResponse(int clientFd, const std::string& version, bool keepAlive,
                        const std::vector<std::pair<std::string, std::string> >& extraHeaders)
 {
     std::string resp = makeErrorResponse(code, version, keepAlive,
-                                         extraHeaders,
-                                         config);
+                                         extraHeaders,config);
+                                         
     return sendAll(clientFd, resp.data(), resp.size()) != -1;
 }
