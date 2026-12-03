@@ -77,13 +77,16 @@ namespace
     {
         size_t requestLen = http.getRequestLength();
         bool responseBuilt = buildResponse(http, fd, keepAlive, clientConfigs.at(fd), cgi, cgiJobs);
+
         if (!http.requestBufferConsumed())
             reqs[fd].erase(0, requestLen);
+
         ServerInternal::completeClientRequest(fd, !reqs[fd].empty());
+
         if (cgiJobs.find(fd) == cgiJobs.end())
             largePostClients.erase(fd);
-
         largePostWaiters.erase(fd);
+    
         if (cgiJobs.find(fd) != cgiJobs.end())
         {
             if (reqs[fd].empty())

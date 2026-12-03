@@ -210,7 +210,7 @@ namespace
             && !decodedTarget.empty()
             && decodedTarget[decodedTarget.size() - 1] != '/')
             return sendDirectoryRedirect(clientFd, version, decodedTarget);
-
+        // Only regualar files, no system files
         if (!S_ISREG(info.st_mode))
         {
             sendErrorResponse(clientFd, version, keepAlive, 404, &config);

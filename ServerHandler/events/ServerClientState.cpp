@@ -104,8 +104,8 @@ namespace ServerEventsInternal
         }
     }
     void removeClient(int fd, std::vector<pollfd>& fds,
-                      std::map<int, std::string>& requests,
-                      std::map<int, ServerConfig>& configs,
+                      std::map<int, std::string>& reqs,
+                      std::map<int, ServerConfig>& clientConfigs,
                       CgiHandler& cgi, std::map<int, CgiJob>& cgiJobs)
     {
         std::map<int, CgiJob>::iterator job = cgiJobs.find(fd);
@@ -117,8 +117,8 @@ namespace ServerEventsInternal
         close(fd);
         forgetClient(fd);
         clearPendingOutput(fd);
-        requests.erase(fd);
-        configs.erase(fd);
+        reqs.erase(fd);
+        clientConfigs.erase(fd);
         largePostClients.erase(fd);
         largePostWaiters.erase(fd);
         peerClosedClients.erase(fd);
@@ -132,22 +132,23 @@ namespace ServerEventsInternal
         }
     }
 
-    bool clientHasExpired(int fd,
-                          std::chrono::steady_clock::time_point now)
+    bool clientHasExpired(int fd, std::chrono::steady_clock::time_point now)
     {
         // These clients are intentionally paused until a large-request slot opens.
         if (largePostWaiters.count(fd))
             return false;
-        std::map<int, ClientTiming>::const_iterator timing =
-            clientTimings.find(fd);
+
+        std::map<int, ClientTiming>::const_iterator timing = clientTimings.find(fd);
         if (timing == clientTimings.end())
             return false;
+    
         if (now - timing->second.lastActivity
             >= std::chrono::seconds(CLIENT_IDLE_TIMEOUT_SECONDS))
             return true;
+
         if (timing->second.requestActive
             && now - timing->second.requestStarted
-                >= std::chrono::seconds(CLIENT_REQUEST_TIMEOUT_SECONDS))
+            >= std::chrono::seconds(CLIENT_REQUEST_TIMEOUT_SECONDS))
             return true;
         return false;
     }
@@ -158,8 +159,7 @@ namespace ServerEventsInternal
         std::map<int, ServerConfig>& configs, CgiHandler& cgi,
         std::map<int, CgiJob>& cgiJobs)
     {
-        const std::chrono::steady_clock::time_point now =
-            std::chrono::steady_clock::now();
+        const std::chrono::steady_clock::time_point now = std::chrono::steady_clock::now();
         size_t i = 0;
         while (i < fds.size())
         {
