@@ -81,6 +81,9 @@ public:
 	CgiHandler();
 	CgiHandler(const std::string& interpreter,
 			   unsigned int timeout_seconds = 5);
+	CgiHandler(const CgiHandler& other);
+	CgiHandler& operator=(const CgiHandler& other);
+	~CgiHandler();
 
 	bool isCGI(const std::string& path) const;
 	void setInterpreter(const std::string& interpreter);

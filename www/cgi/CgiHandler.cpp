@@ -208,6 +208,26 @@ CgiHandler::CgiHandler(const std::string& interpreter,
 {
 }
 
+CgiHandler::CgiHandler(const CgiHandler& other)
+	: _interpreter(other._interpreter),
+	  _timeout_seconds(other._timeout_seconds)
+{
+}
+
+CgiHandler& CgiHandler::operator=(const CgiHandler& other)
+{
+	if (this != &other)
+	{
+		_interpreter = other._interpreter;
+		_timeout_seconds = other._timeout_seconds;
+	}
+	return *this;
+}
+
+CgiHandler::~CgiHandler()
+{
+}
+
 void CgiHandler::setInterpreter(const std::string& interpreter)
 {
 	_interpreter = interpreter;
