@@ -64,8 +64,8 @@ HttpParser::BodyStatus HttpParser::body(std::string& request, size_t maxBody)
 	return BODY_VALID;
 }
 
-HttpParser::BodyStatus HttpParser::transferEncoding(
-    const std::string& request, size_t bodyStart, size_t& bodyLength, size_t maxBody)
+HttpParser::BodyStatus HttpParser::transferEncoding(const std::string& request, size_t bodyStart,
+													size_t& bodyLength, size_t maxBody)
 {
     size_t pos = bodyStart;
     size_t decodedSize = 0;

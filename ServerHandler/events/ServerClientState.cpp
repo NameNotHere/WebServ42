@@ -83,6 +83,7 @@ namespace ServerEventsInternal
             int fd = *largePostWaiters.begin();
             largePostWaiters.erase(largePostWaiters.begin());
             bool connected = false;
+
             for (size_t i = 0; i < fds.size(); ++i)
                 if (fds[i].fd == fd)
                     connected = true;
@@ -90,12 +91,10 @@ namespace ServerEventsInternal
             {
                 largePostClients.insert(fd);
                 // The request starts consuming an active slot from this point.
-                std::map<int, ClientTiming>::iterator timing =
-                    clientTimings.find(fd);
+                std::map<int, ClientTiming>::iterator timing = clientTimings.find(fd);
                 if (timing != clientTimings.end())
                 {
-                    const std::chrono::steady_clock::time_point now =
-                        std::chrono::steady_clock::now();
+                    const std::chrono::steady_clock::time_point now = std::chrono::steady_clock::now();
                     timing->second.lastActivity = now;
                     timing->second.requestStarted = now;
                     timing->second.requestActive = true;

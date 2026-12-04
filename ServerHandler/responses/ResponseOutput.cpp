@@ -178,7 +178,7 @@ ssize_t sendAll(int fd, const char* buf, size_t len)
     return static_cast<ssize_t>(len);
 }
 
-bool hasPendingOutput(int clientFd)
+bool    hasPendingOutput(int clientFd)
 {
     std::map<int, ClientOutput>::const_iterator it = clientOutputs.find(clientFd);
     return it != clientOutputs.end() && !it->second.segments.empty();

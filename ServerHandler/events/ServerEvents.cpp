@@ -26,8 +26,8 @@ bool runEventLoop(std::vector<Server>& hosting, std::vector<pollfd>& fds,
         appendClientPollSources(hosting, fds, pollFds, sources);
         appendCgiPollSources(cgiJobs, pollFds, sources);
 
-        int timeout = 100;
-        int ready = poll(pollFds.data(), pollFds.size(), timeout);
+        int pollWaitTimer = 100;
+        int ready = poll(pollFds.data(), pollFds.size(), pollWaitTimer);
         if (ready == -1)
         {
             if (shutdownRequested)
@@ -49,5 +49,7 @@ bool runEventLoop(std::vector<Server>& hosting, std::vector<pollfd>& fds,
         completeCgiJobs(cgi, cgiJobs, reqs, clientConfigs, fds);
     }
     cleanupEventLoop(hosting, fds, reqs, clientConfigs, cgi, cgiJobs);
-    return !pollFailed;
+    if (pollFailed)
+        return false;
+    return true;
 }

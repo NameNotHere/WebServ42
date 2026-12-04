@@ -9,14 +9,23 @@ namespace
     {
         if (http.getMethod() != "POST")
             return false;
+
         const std::map<std::string, std::string>& headers = http.getHeaders();
         if (headers.find("transfer-encoding") != headers.end())
             return true;
+
         std::map<std::string, std::string>::const_iterator it = headers.find("content-length");
         if (it == headers.end())
             return false;
-        try { return std::stoull(it->second) > LARGE_POST_THRESHOLD; }
-        catch (const std::exception&) { return false; }
+        try
+        {
+            unsigned long long contentLength = std::stoull(it->second);
+            return contentLength > LARGE_POST_THRESHOLD;
+        }
+        catch (const std::exception&)
+        {
+            return false;
+        }
     }
 }
 
