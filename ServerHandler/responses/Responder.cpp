@@ -140,8 +140,7 @@ namespace
                           const LocationConfig* location,
                           bool configuredCgi, const std::string& version)
     {
-        if (configuredCgi
-            && !isMethodAllowed(config, location, toUpper(http.getMethod())))
+        if (!isMethodAllowed(config, location, toUpper(http.getMethod())))
         {
             std::vector<std::pair<std::string, std::string> > extraHeaders;
             extraHeaders.push_back(std::make_pair(
